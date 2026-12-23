@@ -3,74 +3,61 @@
 
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>LEGO Set Cost Analysis</title>
+<title>LEGO Set Cost Analysis | Data Science Project</title>
 
-    <style>
+<style>
 
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f6f8;
-            color: #333;
-            line-height: 1.6;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        header {
-            background-color: #17365d;
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        header h1 {
-            margin: 0;
-            font-size: 36px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.7;
+}
 
-        header p {
-            font-size: 18px;
-            margin-top: 10px;
-        }
+/* HEADER */
 
-        main {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+header {
+    background-color: #17365d;
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
 
-        section {
-            background-color: white;
-            padding: 30px;
-            margin-bottom: 25px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-        }
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
 
-        h2 {
-            color: #17365d;
-            margin-top: 0;
-        }
+header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
 
-        footer {
-            background-color: #17365d;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-        nav {
+/* NAVIGATION */
+
+nav {
     background-color: #24476b;
     padding: 15px;
     text-align: center;
 }
 
 nav a {
+    display: inline-block;
     color: white;
     text-decoration: none;
-    margin: 0 15px;
+    margin: 5px 12px;
     font-weight: bold;
 }
 
@@ -78,156 +65,1227 @@ nav a:hover {
     text-decoration: underline;
 }
 
-html {
-    scroll-behavior: smooth;
+/* MAIN CONTENT */
+
+main {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
 }
+
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    scroll-margin-top: 20px;
+}
+
+h2 {
+    color: #17365d;
+    margin-top: 0;
+    border-bottom: 2px solid #e5eaf0;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #24476b;
+    margin-top: 35px;
+}
+
+h4 {
+    color: #333;
+}
+
+/* IMAGES */
+
 figure {
     margin: 25px 0;
     text-align: center;
 }
 
 figure img {
+    display: block;
     max-width: 100%;
     height: auto;
+    margin: auto;
     border-radius: 6px;
     border: 1px solid #ddd;
 }
 
 figcaption {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 14px;
     color: #666;
     font-style: italic;
 }
-    </style>
+
+/* HIGHLIGHT BOXES */
+
+.highlight {
+    background-color: #eaf2f8;
+    border-left: 5px solid #17365d;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.highlight strong {
+    color: #17365d;
+}
+
+/* RESULTS TABLES */
+
+.table-container {
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background-color: #17365d;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f6f8;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #17365d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+a {
+    color: #1769aa;
+}
+
+footer a {
+    color: white;
+}
+
+/* MOBILE DISPLAY */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    nav a {
+        margin: 5px 8px;
+        font-size: 14px;
+    }
+
+}
+
+</style>
 
 </head>
 
+
 <body>
 
-    <header>
-        <nav>
 
-    <a href="#home">Home</a>
+<!-- WEBSITE HEADER -->
 
-    <a href="#exploration">Data Exploration</a>
+<header>
 
-    <a href="#modelling">Predictive Modelling</a>
+<h1>LEGO Set Cost Analysis</h1>
 
-    <a href="#results">Results</a>
+<p>
+Data Science Project | Understanding and Predicting LEGO Retail Prices
+</p>
 
-    <a href="#conclusions">Conclusions</a>
+</header>
+
+
+<!-- NAVIGATION MENU -->
+
+<nav>
+
+<a href="#home">Home</a>
+
+<a href="#exploration">Data Exploration</a>
+
+<a href="#modelling">Predictive Modelling</a>
+
+<a href="#results">Results</a>
+
+<a href="#conclusions">Conclusions</a>
+
+<a href="#references">References</a>
 
 </nav>
 
-        <h1>LEGO Set Cost Analysis</h1>
 
-        <p>Data Science Project | Exploring LEGO Pricing</p>
+<main>
 
-    </header>
 
-    <main>
+<!-- HOME SECTION -->
+
 <section id="home">
 
-    <h2>Welcome</h2>
+<h2>Welcome</h2>
 
-    <p>
-        Welcome to my Data Science project investigating
-        the factors that influence the retail price of
-        LEGO sets.
-    </p>
+<p>
+Welcome to my Data Science project investigating the factors
+that influence the UK retail price of LEGO sets.
+</p>
 
-    <p>
-        This website presents a summary of my analysis,
-        predictive modelling approaches and key findings.
-    </p>
+<p>
+Using historical LEGO data covering 2000 to 2025,
+this project explores whether characteristics such as
+piece count, theme and minifigure count can be used
+to predict retail prices.
+</p>
+
+<p>
+The analysis combines exploratory data analysis,
+data preparation and machine learning techniques,
+including Linear Regression and Random Forest.
+</p>
+
+<div class="highlight">
+
+<strong>Project Objective</strong>
+
+<p>
+To investigate the relationship between LEGO set
+characteristics and UK retail prices, and evaluate
+the accuracy of different predictive modelling approaches.
+</p>
+
+</div>
+
+<h3>Project Approach</h3>
+
+<ul>
+
+<li>Collection and preparation of historical LEGO data.</li>
+
+<li>Investigation of data quality and missing values.</li>
+
+<li>Exploratory analysis of pricing characteristics.</li>
+
+<li>Development of predictive regression models.</li>
+
+<li>Comparison of model accuracy and limitations.</li>
+
+</ul>
 
 </section>
 
+
+
+<!-- DATA EXPLORATION -->
 
 <section id="exploration">
 
-    <h2>Data Exploration</h2>
+<h2>Data Exploration</h2>
 
-    <p>
-        This section explores the LEGO dataset,
-        examining the relationships between set
-        characteristics and retail prices.
-    </p>
+<p>
+The initial analysis examined historical LEGO set
+information, focusing on UK retail prices, piece counts,
+themes and minifigure quantities.
+</p>
 
-    <p>
-        Key areas of investigation include piece counts,
-        minifigures, LEGO themes and price distributions.
-    </p>
-<figure>
+<p>
+The objective was to understand the dataset,
+identify unusual observations and determine which
+characteristics could provide useful predictive information.
+</p>
 
-    <img
-        src="images/Retail Price vs Piece Count.png"
-        alt="Scatter plot showing LEGO set retail price against piece count"
-    >
 
-    <figcaption>
-        Figure 1: Relationship between LEGO set piece count
-        and UK retail price.
-    </figcaption>
+<h3>Data Preparation and Quality</h3>
 
-</figure>
-    <p>
-        This analysis examines the relationship between LEGO set size and retail price, providing a foundation for the subsequent predictive modelling
-    </p>
+<p>
+The original dataset contained 17,411 LEGO records.
+However, a substantial proportion contained missing
+information, particularly UK retail prices.
+</p>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>Data Quality Measure</th>
+<th>Records</th>
+</tr>
+
+<tr>
+<td>Total LEGO records</td>
+<td>17,411</td>
+</tr>
+
+<tr>
+<td>Missing UK retail price</td>
+<td>8,894</td>
+</tr>
+
+<tr>
+<td>Missing piece count</td>
+<td>4,324</td>
+</tr>
+
+<tr>
+<td>Missing minifigure count</td>
+<td>9,561</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>
+Records without a valid UK retail price or piece count
+were excluded from the relevant analysis.
+Specialist products and accessories were also reviewed
+to improve the suitability of the modelling dataset.
+</p>
+
+
+<h3>Piece Count and Retail Price</h3>
+
+<p>
+Exploratory analysis identified a strong positive
+relationship between the number of pieces in a LEGO
+set and its UK retail price.
+</p>
+
+<p>
+The initial analysis reported an R² value of 0.7951,
+suggesting that piece count could provide a useful
+starting point for predictive modelling.
+</p>
+
+<div class="highlight">
+
+<strong>Key Finding:</strong>
+
+Piece count demonstrated a strong relationship with
+retail price, although other characteristics appeared
+necessary to explain differences between individual sets.
+
+</div>
+
+
+<h3>Theme and Product Characteristics</h3>
+
+<p>
+Further analysis identified considerable variation
+in pricing between LEGO theme groups.
+</p>
+
+<p>
+Specialist products, including electronic components
+and educational products, sometimes displayed
+unusually high costs per recorded piece.
+</p>
+
+<p>
+This highlighted the importance of distinguishing
+conventional construction sets from specialist products
+before developing predictive models.
+</p>
+
+
+<h3>Minifigure Analysis</h3>
+
+<p>
+The relationship between minifigure count and retail
+price was also investigated.
+</p>
+
+<p>
+A moderate positive correlation of 0.444 suggested
+that minifigure information could provide additional
+predictive value alongside piece count.
+</p>
+
+<p>
+However, missing minifigure information required
+additional preparation and introduced uncertainty
+into the modelling process.
+</p>
+
 </section>
 
+
+
+<!-- PREDICTIVE MODELLING -->
 
 <section id="modelling">
 
-    <h2>Predictive Modelling</h2>
+<h2>Predictive Modelling</h2>
 
-    <p>
-        Machine learning techniques were used to
-        investigate whether LEGO set characteristics
-        could predict retail prices.
-    </p>
+<p>
+Several predictive models were developed using Python
+to investigate whether LEGO set characteristics
+could estimate UK retail prices.
+</p>
 
-    <ul>
-        <li>Linear Regression: Piece Count</li>
-        <li>Linear Regression: Multiple Features</li>
-        <li>Random Forest Regression</li>
-    </ul>
+<p>
+The modelling process began with a simple Linear
+Regression baseline before incorporating additional
+features and exploring a Random Forest model.
+</p>
+
+
+<!-- MODEL 1 -->
+
+<h3>Model 1: Piece Count Baseline</h3>
+
+<p>
+The first model used Linear Regression with piece count
+as the sole predictor of retail price.
+</p>
+
+<p>
+This provided a baseline against which more complex
+models could be evaluated.
+</p>
+
+<div class="highlight">
+
+<strong>Model 1 Performance</strong>
+
+<ul>
+<li>R²: 0.783</li>
+<li>Mean Absolute Error: £12.25</li>
+<li>Root Mean Squared Error: £23.75</li>
+</ul>
+
+</div>
+
+<figure>
+
+<img
+src="images/Model 1 actual versus predicted prices.png"
+alt="Model 1 scatter plot comparing actual and predicted LEGO retail prices"
+loading="lazy"
+>
+
+<figcaption>
+Figure 1: Model 1 actual versus predicted prices.
+Prediction errors become more pronounced for higher-priced sets.
+</figcaption>
+
+</figure>
+
+<p>
+The model demonstrated that piece count alone
+could explain a substantial proportion of retail
+price variation.
+</p>
+
+<p>
+However, prediction errors increased for more
+expensive sets, indicating that piece count
+did not fully explain pricing differences.
+</p>
+
+
+
+<!-- MODEL 2 -->
+
+<h3>Model 2: Adding Year and Theme Group</h3>
+
+<p>
+The second model expanded the initial Linear Regression
+approach by incorporating release year and LEGO theme
+group alongside piece count.
+</p>
+
+<p>
+The inclusion of these additional characteristics
+improved predictive performance compared with
+the original baseline.
+</p>
+
+<div class="highlight">
+
+<strong>Model 2 Performance</strong>
+
+<ul>
+<li>R²: 0.831</li>
+<li>Mean Absolute Error: £11.43</li>
+<li>Root Mean Squared Error: £22.45</li>
+</ul>
+
+</div>
+
+<figure>
+
+<img
+src="images/Model 2 actual versus predicted prices.png"
+alt="Model 2 scatter plot comparing actual and predicted LEGO retail prices"
+loading="lazy"
+>
+
+<figcaption>
+Figure 2: Model 2 actual versus predicted prices.
+Additional features improve overall prediction,
+although higher-price errors remain.
+</figcaption>
+
+</figure>
+
+
+<h4>LEGO Theme Groupings</h4>
+
+<p>
+LEGO sets were organised into broader theme groups
+to support the modelling process.
+</p>
+
+<p>
+This allowed the analysis to investigate whether
+pricing differences between product categories
+could improve prediction accuracy.
+</p>
+
+<figure>
+
+<img
+src="images/Model 2 theme groupings.png"
+alt="Summary of LEGO theme groups used in Model 2"
+loading="lazy"
+>
+
+<figcaption>
+Figure 3: LEGO theme groupings used in Model 2.
+Grouping themes provides a structured way to
+incorporate product categories into the analysis.
+</figcaption>
+
+</figure>
+
+
+
+<!-- MODEL 3 -->
+
+<h3>Model 3: Introducing Minifigure Information</h3>
+
+<p>
+The third modelling stage investigated the
+additional predictive value of minifigure counts.
+</p>
+
+<p>
+Missing minifigure values were reviewed and
+provisionally treated as zero for modelling,
+although this introduced a potential limitation.
+</p>
+
+<div class="highlight">
+
+<strong>Model 3 Performance</strong>
+
+<ul>
+<li>R²: 0.787</li>
+<li>Mean Absolute Error: £11.46</li>
+<li>Root Mean Squared Error: £23.55</li>
+</ul>
+
+</div>
+
+<p>
+Adding minifigure count to piece count produced
+a modest improvement in prediction accuracy
+compared with the original baseline.
+</p>
+
+
+
+<!-- MODEL 4 -->
+
+<h3>Model 4: Pieces, Theme and Minifigures</h3>
+
+<p>
+Model 4 combined piece count, theme group
+and minifigure information within a
+Linear Regression model.
+</p>
+
+<p>
+This approach improved predictive performance
+by incorporating multiple characteristics
+associated with LEGO retail prices.
+</p>
+
+<div class="highlight">
+
+<strong>Model 4 Performance</strong>
+
+<ul>
+<li>R²: 0.835</li>
+<li>Mean Absolute Error: £9.77</li>
+<li>Root Mean Squared Error: £20.69</li>
+</ul>
+
+</div>
+
+<figure>
+
+<img
+src="images/Model 4 actual versus predicted prices.png"
+alt="Model 4 scatter plot comparing actual and predicted LEGO retail prices"
+loading="lazy"
+>
+
+<figcaption>
+Figure 4: Model 4 actual versus predicted prices.
+Lower-priced predictions cluster more closely
+around the ideal prediction line.
+</figcaption>
+
+</figure>
+
+<p>
+The inclusion of multiple characteristics
+improved overall accuracy, although substantial
+errors remained for some higher-priced sets.
+</p>
+
+
+<h4>Model 4: Error by Price Band</h4>
+
+<p>
+Prediction accuracy was examined across different
+retail-price bands to understand whether errors
+varied according to set value.
+</p>
+
+<figure>
+
+<img
+src="images/Model 4 error by price band.png"
+alt="Model 4 mean absolute and percentage prediction errors by retail price band"
+loading="lazy"
+>
+
+<figcaption>
+Figure 5: Model 4 prediction errors by price band.
+Absolute errors increase for more expensive sets,
+while percentage errors are highest below £25.
+</figcaption>
+
+</figure>
+
+<div class="highlight">
+
+<strong>Key Finding:</strong>
+
+Prediction errors measured in pounds increased
+with retail price. However, relatively small
+errors could represent large percentage differences
+for lower-priced sets.
+
+</div>
+
+
+
+<!-- MODEL 5 -->
+
+<h3>Model 5: Random Forest Regression</h3>
+
+<p>
+The final model used Random Forest Regression
+to investigate whether a nonlinear modelling
+approach could improve prediction accuracy.
+</p>
+
+<p>
+Random Forest combines predictions from multiple
+decision trees, allowing more complex relationships
+between set characteristics and retail prices
+to be represented.
+</p>
+
+<div class="highlight">
+
+<strong>Model 5 Performance</strong>
+
+<ul>
+<li>R²: 0.872</li>
+<li>Mean Absolute Error: £7.81</li>
+<li>Root Mean Squared Error: £18.22</li>
+</ul>
+
+</div>
+
+<figure>
+
+<img
+src="images/Model 5 actual versus predicted prices.png"
+alt="Random Forest actual versus predicted LEGO retail prices"
+loading="lazy"
+>
+
+<figcaption>
+Figure 6: Model 5 actual versus predicted prices.
+Random Forest provides the strongest overall
+predictive performance of the models compared.
+</figcaption>
+
+</figure>
+
+<p>
+Random Forest achieved the best overall test
+performance, explaining approximately 87.2%
+of the observed variation in retail prices.
+</p>
+
+<p>
+Mean Absolute Error decreased to £7.81,
+representing an improvement of approximately
+20.1% compared with Model 4.
+</p>
+
+
+<h4>Feature Importance</h4>
+
+<p>
+Permutation importance was used to investigate
+which characteristics contributed most strongly
+to the Random Forest predictions.
+</p>
+
+<figure>
+
+<img
+src="images/Model 5 permutation importance.png"
+alt="Random Forest permutation feature importance showing pieces theme and minifigures"
+loading="lazy"
+>
+
+<figcaption>
+Figure 7: Random Forest permutation importance.
+Piece count is the dominant predictive feature,
+followed by theme and minifigure count.
+</figcaption>
+
+</figure>
+
+<div class="highlight">
+
+<strong>Key Finding:</strong>
+
+Piece count remained the most influential
+predictor, with theme and minifigure information
+providing additional predictive value.
+
+</div>
 
 </section>
 
+
+
+<!-- RESULTS -->
 
 <section id="results">
 
-    <h2>Results</h2>
+<h2>Results and Model Comparison</h2>
 
-    <p>
-        This section will present the key findings
-        from the analysis and predictive models,
-        supported by visualisations and performance metrics.
-    </p>
+<p>
+The predictive models were compared using
+three standard regression performance measures:
+R², Mean Absolute Error (MAE) and
+Root Mean Squared Error (RMSE).
+</p>
+
+
+<h3>Overall Model Performance</h3>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>Model</th>
+<th>R²</th>
+<th>MAE (£)</th>
+<th>RMSE (£)</th>
+</tr>
+
+<tr>
+<td>Model 1: Linear Regression</td>
+<td>0.783</td>
+<td>12.25</td>
+<td>23.75</td>
+</tr>
+
+<tr>
+<td>Model 3: Linear Regression</td>
+<td>0.787</td>
+<td>11.46</td>
+<td>23.55</td>
+</tr>
+
+<tr>
+<td>Model 4: Linear Regression</td>
+<td>0.835</td>
+<td>9.77</td>
+<td>20.69</td>
+</tr>
+
+<tr>
+<td><strong>Model 5: Random Forest</strong></td>
+<td><strong>0.872</strong></td>
+<td><strong>7.81</strong></td>
+<td><strong>18.22</strong></td>
+</tr>
+
+</table>
+
+</div>
+
+<figure>
+
+<img
+src="images/Model comparison.png"
+alt="Comparison of model R squared mean absolute error and root mean squared error"
+loading="lazy"
+>
+
+<figcaption>
+Figure 8: Comparison of predictive model performance.
+Random Forest achieves the highest R²
+and lowest MAE and RMSE.
+</figcaption>
+
+</figure>
+
+<p>
+Across the four models shown, R² increased
+from 0.783 to 0.872, while Mean Absolute Error
+decreased from £12.25 to £7.81.
+</p>
+
+<div class="highlight">
+
+<strong>Overall Result:</strong>
+
+Random Forest provided the most accurate
+predictions on the test dataset, outperforming
+the Linear Regression models across all
+three performance measures.
+
+</div>
+
+
+
+<h3>Prediction Accuracy by Retail-Price Band</h3>
+
+<p>
+Although Random Forest performed best overall,
+prediction accuracy varied considerably
+according to the retail price of the set.
+</p>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>Retail Price</th>
+<th>Model 4 MAE</th>
+<th>Model 5 MAE</th>
+</tr>
+
+<tr>
+<td>Under £25</td>
+<td>£5.33</td>
+<td>£3.09</td>
+</tr>
+
+<tr>
+<td>£25–£49.99</td>
+<td>£8.03</td>
+<td>£7.74</td>
+</tr>
+
+<tr>
+<td>£50–£99.99</td>
+<td>£13.46</td>
+<td>£11.97</td>
+</tr>
+
+<tr>
+<td>£100–£199.99</td>
+<td>£32.79</td>
+<td>£27.96</td>
+</tr>
+
+<tr>
+<td>£200+</td>
+<td>£73.62</td>
+<td>£63.95</td>
+</tr>
+
+</table>
+
+</div>
+
+<figure>
+
+<img
+src="images/Model error by retail-price band.png"
+alt="Comparison of Model 4 and Random Forest prediction errors across retail price bands"
+loading="lazy"
+>
+
+<figcaption>
+Figure 9: Model prediction errors by retail-price band.
+Random Forest reduces average absolute error
+across all five price categories.
+</figcaption>
+
+</figure>
+
+<p>
+Random Forest reduced prediction errors across
+every retail-price band.
+</p>
+
+<p>
+However, errors remained substantial for sets
+priced at £200 or more, where the average
+absolute prediction error was £63.95.
+</p>
+
+
+
+<h3>Investigation of Extreme Prediction Errors</h3>
+
+<p>
+Further analysis investigated whether a small
+number of unusually large prediction errors
+were disproportionately affecting overall
+model performance.
+</p>
+
+<p>
+The ten largest errors represented just
+0.77% of the 1,293 test observations,
+but accounted for 57.21% of the
+total squared prediction error.
+</p>
+
+<figure>
+
+<img
+src="images/Model 5 predictions after excluding ten extreme errors.png"
+alt="Random Forest actual versus predicted prices after excluding ten largest prediction errors"
+loading="lazy"
+>
+
+<figcaption>
+Figure 10: Random Forest predictions after excluding
+the ten largest errors.
+The remaining observations show a closer
+relationship between actual and predicted prices.
+</figcaption>
+
+</figure>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>Performance Measure</th>
+<th>Original Model</th>
+<th>Excluding 10 Errors</th>
+</tr>
+
+<tr>
+<td>R²</td>
+<td>0.872</td>
+<td>0.915</td>
+</tr>
+
+<tr>
+<td>MAE</td>
+<td>£7.81</td>
+<td>£6.85</td>
+</tr>
+
+<tr>
+<td>RMSE</td>
+<td>£18.22</td>
+<td>£11.96</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>
+Excluding these observations reduced RMSE
+from £18.22 to £11.96, demonstrating the
+considerable influence of extreme errors
+on the overall evaluation.
+</p>
+
+<p>
+These adjusted results represent a diagnostic
+comparison rather than a replacement for
+the original model performance.
+</p>
 
 </section>
 
+
+
+<!-- CONCLUSIONS -->
 
 <section id="conclusions">
 
-    <h2>Conclusions</h2>
+<h2>Conclusions</h2>
 
-    <p>
-        This section will summarise the main findings,
-        discuss the limitations of the analysis and
-        identify opportunities for further investigation.
-    </p>
+<p>
+This project investigated whether historical
+LEGO set characteristics could be used
+to predict UK retail prices.
+</p>
+
+<p>
+The analysis demonstrated that piece count
+was the strongest predictor, while theme
+and minifigure information provided
+additional predictive value.
+</p>
+
+<p>
+Random Forest achieved the strongest
+overall performance, with an R² of 0.872
+and Mean Absolute Error of £7.81.
+</p>
+
+
+<h3>Key Findings</h3>
+
+<ul>
+
+<li>
+Piece count demonstrated the strongest
+relationship with LEGO retail price.
+</li>
+
+<li>
+Additional characteristics improved
+predictive performance.
+</li>
+
+<li>
+Random Forest outperformed the
+Linear Regression models.
+</li>
+
+<li>
+Prediction errors increased substantially
+for higher-priced sets.
+</li>
+
+<li>
+A small number of extreme errors
+had a significant influence on
+overall model performance.
+</li>
+
+</ul>
+
+
+
+<h3>Limitations</h3>
+
+<p>
+Several limitations should be considered
+when interpreting the results.
+</p>
+
+<ul>
+
+<li>
+Historical retail prices were not adjusted
+for inflation.
+</li>
+
+<li>
+A substantial proportion of the original
+dataset contained missing information.
+</li>
+
+<li>
+Some missing minifigure values were
+provisionally treated as zero.
+</li>
+
+<li>
+Specialist LEGO products may have pricing
+characteristics not adequately represented
+by conventional piece-count measures.
+</li>
+
+<li>
+Prediction accuracy was weaker for
+higher-priced sets.
+</li>
+
+<li>
+The analysis relied on a secondary
+dataset compiled from historical
+LEGO product information.
+</li>
+
+</ul>
+
+
+
+<h3>Future Development</h3>
+
+<p>
+Further development could investigate
+additional data sources, inflation-adjusted
+prices and alternative predictive features.
+</p>
+
+<p>
+Additional modelling approaches could
+also be explored to improve prediction
+accuracy, particularly for higher-priced
+and specialist LEGO products.
+</p>
+
+
+<div class="highlight">
+
+<strong>Final Conclusion</strong>
+
+<p>
+LEGO retail prices can be predicted
+with reasonable accuracy using available
+set characteristics.
+</p>
+
+<p>
+Although Random Forest provided the
+strongest overall results, the findings
+highlight the importance of data quality,
+feature selection and understanding
+the limitations of predictive models.
+</p>
+
+</div>
 
 </section>
-    </main>
 
-    <footer>
 
-        <p>LEGO Set Cost Analysis | Data Science Project</p>
 
-    </footer>
+<!-- REFERENCES -->
+
+<section id="references">
+
+<h2>Data Sources and References</h2>
+
+<p>
+The dataset used in this project was obtained
+from a secondary collection of historical
+LEGO set information maintained by Jason Bryer.
+</p>
+
+<p>
+The underlying information originated from
+the Brickset API and includes LEGO set
+characteristics, themes, piece counts,
+minifigures and retail prices.
+</p>
+
+<h3>Reference</h3>
+
+<p>
+Bryer, J. (n.d.)
+<i>brickset: An R package to interface with the
+Brickset API for getting data about LEGO sets.</i>
+GitHub.
+</p>
+
+<p>
+<a href="https://github.com/jbryer/brickset"
+target="_blank" rel="noopener noreferrer">
+View Original Dataset Repository
+</a>
+</p>
+
+<h3>Project Repository</h3>
+
+<p>
+<a href="https://github.com/SC-BPP/BPP-Data-Science-Project"
+target="_blank" rel="noopener noreferrer">
+View This Project on GitHub
+</a>
+</p>
+
+<p>
+This website presents a summary of the
+analysis and findings developed as part
+of a Data Science academic assignment.
+</p>
+
+</section>
+
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+LEGO Set Cost Analysis | Data Science Project
+</p>
+
+<p>
+Stuart Cross | BSc (Hons) Data Scientist
+</p>
+
+<p>
+Academic Project | BPP University
+</p>
+
+</footer>
+
 
 </body>
 
